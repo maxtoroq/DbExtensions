@@ -30,7 +30,11 @@ namespace DbExtensions.Tests.Querying.SqlBuilderBehavior {
             .WHERE()
             ._If(true, $"B");
 
-         Assert.AreEqual("SELECT A\r\nWHERE B", query.ToString());
+         Assert.AreEqual("""
+            SELECT A
+            WHERE B
+            """, query.ToString());
+
       }
 
 
@@ -86,7 +90,11 @@ namespace DbExtensions.Tests.Querying.SqlBuilderBehavior {
             .WHERE("1 = 1")
             ._ElseIf(true, $"C");
 
-         Assert.AreEqual("SELECT A\r\nWHERE 1 = 1", query.ToString());
+         Assert.AreEqual("""
+            SELECT A
+            WHERE 1 = 1
+            """, query.ToString());
+
       }
 
       [Test]
@@ -174,7 +182,11 @@ namespace DbExtensions.Tests.Querying.SqlBuilderBehavior {
             .WHERE("1 = 1")
             ._Else($"C");
 
-         Assert.AreEqual("SELECT A\r\nWHERE 1 = 1", query.ToString());
+         Assert.AreEqual("""
+            SELECT A
+            WHERE 1 = 1
+            """, query.ToString());
+
       }
 
       [Test]

@@ -41,7 +41,11 @@ namespace DbExtensions.Tests.Querying.SqlBuilderBehavior {
             .SELECT("*")
             .WHERE($"c IN ({new[] { 1, 2, 3 }:list})");
 
-         Assert.AreEqual("SELECT *\r\nWHERE c IN ({0}, {1}, {2})", query.ToString());
+         Assert.AreEqual("""
+            SELECT *
+            WHERE c IN ({0}, {1}, {2})
+            """, query.ToString());
+
          Assert.AreEqual(3, query.ParameterValues.Count);
       }
 
@@ -52,7 +56,11 @@ namespace DbExtensions.Tests.Querying.SqlBuilderBehavior {
             .SELECT("*")
             .WHERE($"c IN ({new[] { 1, 2, 3 }:list}) AND c <> {4}");
 
-         Assert.AreEqual("SELECT *\r\nWHERE c IN ({0}, {1}, {2}) AND c <> {3}", query.ToString());
+         Assert.AreEqual("""
+            SELECT *
+            WHERE c IN ({0}, {1}, {2}) AND c <> {3}
+            """, query.ToString());
+
          Assert.AreEqual(4, query.ParameterValues.Count);
       }
 
@@ -97,7 +105,12 @@ namespace DbExtensions.Tests.Querying.SqlBuilderBehavior {
 
          Assert.AreEqual(1, query.ParameterValues.Count);
          Assert.AreEqual(5, query.ParameterValues[0]);
-         Assert.AreEqual("SELECT *\r\nFROM (\r\n\tSELECT {0}) AS t0", query.ToString());
+         Assert.AreEqual($$"""
+            SELECT *
+            FROM (
+            {{'\t'}}SELECT {0}) AS t0
+            """, query.ToString());
+
       }
 
       [Test]
