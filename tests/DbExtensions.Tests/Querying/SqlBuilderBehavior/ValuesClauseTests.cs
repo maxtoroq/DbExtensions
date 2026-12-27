@@ -12,7 +12,11 @@ namespace DbExtensions.Tests.Querying.SqlBuilderBehavior {
             .INSERT_INTO("tbl")
             .VALUES(1, 2, 3);
 
-         Assert.AreEqual("INSERT INTO tbl\r\nVALUES ({0}, {1}, {2})", query.ToString());
+         Assert.AreEqual("""
+            INSERT INTO tbl
+            VALUES ({0}, {1}, {2})
+            """, query.ToString());
+
          Assert.AreEqual(3, query.ParameterValues.Count);
       }
 
@@ -24,7 +28,12 @@ namespace DbExtensions.Tests.Querying.SqlBuilderBehavior {
             .VALUES(1, 2, 3)
             .VALUES(4, 5, 6);
 
-         Assert.AreEqual("INSERT INTO tbl\r\nVALUES ({0}, {1}, {2}),\r\n({3}, {4}, {5})", query.ToString());
+         Assert.AreEqual("""
+            INSERT INTO tbl
+            VALUES ({0}, {1}, {2}),
+            ({3}, {4}, {5})
+            """, query.ToString());
+
          Assert.AreEqual(6, query.ParameterValues.Count);
       }
    }
